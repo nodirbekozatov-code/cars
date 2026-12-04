@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajoyib Mashinalar - Noyob Dizaynlar</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #050814;
+            color: #f8fafc;
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding: 50px 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 70px;
+            animation: fadeInDown 1s ease-in-out;
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            background: linear-gradient(90deg, #38bdf8, #f43f5e, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+
+        header p {
+            color: #94a3b8;
+            font-size: 1.25rem;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 60px;
+        }
+
+        /* Umumiy scroll animatsiya bazasi */
+        .unique-card {
+            opacity: 0;
+            transform: translateY(70px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .unique-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ================= 1-DIZAYN: FUTURISTIK NEON (Bugatti) ================= */
+        .card-1 {
+            background: linear-gradient(135deg, rgba(244, 63, 94, 0.1), rgba(15, 23, 42, 0.9));
+            border: 2px solid #f43f5e;
+            border-radius: 30px 10px 30px 10px;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(244, 63, 94, 0.2);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+        .card-1:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 45px rgba(244, 63, 94, 0.4);
+        }
+        .card-1 .img-box { width: 50%; height: 280px; overflow: hidden; }
+        .card-1 img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .card-1:hover img { transform: scale(1.1); }
+        .card-1 .content-box { width: 50%; padding: 35px; }
+        .card-1 .tag { color: #f43f5e; font-weight: bold; letter-spacing: 2px; font-size: 0.85rem; margin-bottom: 10px; text-transform: uppercase; }
+
+        /* ================= 2-DIZAYN: EKO MINIMALIST (Elektr avto) ================= */
+        .card-2 {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(15, 23, 42, 0.9));
+            border: 1px solid rgba(16, 185, 129, 0.4);
+            border-radius: 20px;
+            display: flex;
+            flex-direction: row-reverse; /* Rasmi o'ngda, matni chapda */
+            align-items: center;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+            transition: transform 0.4s ease, border-color 0.4s ease;
+        }
+        .card-2:hover {
+            transform: translateY(-8px);
+            border-color: #10b981;
+        }
+        .card-2 .img-box { width: 45%; height: 280px; overflow: hidden; border-radius: 0 20px 20px 0; }
+        .card-2 img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .card-2:hover img { transform: scale(1.1); }
+        .card-2 .content-box { width: 55%; padding: 35px; }
+        .card-2 .tag { color: #10b981; font-weight: bold; letter-spacing: 2px; font-size: 0.85rem; margin-bottom: 10px; text-transform: uppercase; }
+
+        /* ================= 3-DIZAYN: KLASSIK PRESTIJ (Rolls-Royce) ================= */
+        .card-3 {
+            background: linear-gradient(135deg, rgba(234, 179, 8, 0.1), rgba(30, 41, 59, 0.9));
+            border: 2px solid #eab308;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            box-shadow: 0 0 30px rgba(234, 179, 8, 0.15);
+            transition: transform 0.4s ease;
+        }
+        .card-3:hover {
+            transform: scale(1.02);
+        }
+        .card-3 .img-box { width: 40%; height: 260px; border-radius: 40px; overflow: hidden; }
+        .card-3 img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .card-3:hover img { transform: scale(1.1); }
+        .card-3 .content-box { width: 60%; padding: 20px 40px; }
+        .card-3 .tag { color: #eab308; font-weight: bold; letter-spacing: 2px; font-size: 0.85rem; margin-bottom: 10px; text-transform: uppercase; }
+
+        /* ================= 4-DIZAYN: AGGRESSIV SPORT (Ferrari) ================= */
+        .card-4 {
+            background: #111827;
+            border-left: 8px solid #ef4444;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            transition: transform 0.4s ease, border-left-width 0.3s;
+        }
+        .card-4:hover {
+            transform: translateX(10px);
+            border-left-width: 15px;
+        }
+        .card-4 .img-box { width: 55%; height: 280px; overflow: hidden; clip-path: polygon(0 0, 100% 0, 85% 100%, 0% 100%); }
+        .card-4 img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .card-4:hover img { transform: scale(1.1); }
+        .card-4 .content-box { width: 45%; padding: 35px; }
+        .card-4 .tag { color: #ef4444; font-weight: bold; letter-spacing: 2px; font-size: 0.85rem; margin-bottom: 10px; text-transform: uppercase; }
+
+        /* ================= 5-DIZAYN: KOSMIK TEXNOLOGIYA (Koenigsegg) ================= */
+        .card-5 {
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.15), rgba(15, 23, 42, 0.95));
+            border: 1px solid rgba(168, 85, 247, 0.5);
+            border-radius: 25px;
+            display: flex;
+            flex-direction: column; /* Vertikal joylashuv (Rasm tepada, matn pastda) */
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(168, 85, 247, 0.2);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+        .card-5:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(168, 85, 247, 0.4);
+        }
+        .card-5 .img-box { width: 100%; height: 260px; overflow: hidden; }
+        .card-5 img { width: 100%; height: 100%; object-fit: cover; transition: 0.6s; }
+        .card-5:hover img { transform: scale(1.08); }
+        .card-5 .content-box { width: 100%; padding: 35px; text-align: center; }
+        .card-5 .tag { color: #a855f7; font-weight: bold; letter-spacing: 2px; font-size: 0.85rem; margin-bottom: 10px; text-transform: uppercase; }
+
+        /* Umumiy matn uslubi */
+        .fact-text {
+            font-size: 1.15rem;
+            line-height: 1.6;
+            color: #cbd5e1;
+        }
+
+        /* Mobil qurilmalar uchun moslashuvchanlik */
+        @media (max-width: 768px) {
+            .card-1, .card-2, .card-3, .card-4 {
+                flex-direction: column !important;
+            }
+            .card-1 .img-box, .card-2 .img-box, .card-3 .img-box, .card-4 .img-box, .card-5 .img-box {
+                width: 100% !important;
+                height: 220px !important;
+                clip-path: none !important;
+                border-radius: 0 !important;
+            }
+            .card-1 .content-box, .card-2 .content-box, .card-3 .content-box, .card-4 .content-box, .card-5 .content-box {
+                width: 100% !important;
+                padding: 25px !important;
+            }
+            header h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        /* Yuqoriga qaytish tugmasi */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #38bdf8, #a855f7);
+            color: white;
+            border: none;
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            font-size: 1.6rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 20px rgba(56, 189, 248, 0.4);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        .scroll-top.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .scroll-top:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Ajoyib Mashinalar Galereyasi</h1>
+        <p>Har bir fakt uchun o'ziga xos va noyob dizayn uslublari</p>
+    </header>
+
+    <div class="container" id="cardContainer">
+        <!-- 1-Fakt: Futuristik neon dizayn -->
+        <div class="unique-card card-1">
+            <div class="img-box">
+                <img src="https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcSdQuRjUu0YAeicir1nAlQno9eoxBaStTsPgb9qWgEiR202u7luduX1vzIx-mnCWEcQOusBgjKtEx_J9B0" alt="Bugatti">
+            </div>
+            <div class="content-box">
+                <div class="tag">✦ Bugatti Texnologiyasi</div>
+                <div class="fact-text">Bugatti Chiron superkari 0 dan 400 km/soat tezlikka chiqib, qaytadan to'liq to'xtashi uchun atigi 42 soniya sarflaydi.</div>
+            </div>
+        </div>
+
+        <!-- 2-Fakt: Eko minimalizm dizayn -->
+        <div class="unique-card card-2">
+            <div class="img-box">
+                <img src="https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcTuFNYevh18dEtxYtO4a62YVl5sEpbX-oIlI-0J20623FaaO8ppUaovwBC8-jMgNGCYKMCjzQC4JaqXyCQ" alt="Ilk Elektr Avto">
+            </div>
+            <div class="content-box">
+                <div class="tag">♻ Eko Tarix</div>
+                <div class="fact-text">Dunyodagi ilk elektr avtomobil benzinli mashinalar ommalashishidan ancha oldin, ya'ni 1832-yilda ixtiro qilingan.</div>
+            </div>
+        </div>
+
+        <!-- 3-Fakt: Klassik prestij dizayn -->
+        <div class="unique-card card-3">
+            <div class="img-box">
+                <img src="https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcQrOoH88Bf_AkH2BPfv9khJwcv-COHIbgqlfpUv7yPyywT47HM1m3DOhMy0uPhhiFlZqOt9-K6B2ridaEw" alt="Rolls-Royce">
+            </div>
+            <div class="content-box">
+                <div class="tag">👑 Qirollik Sifati</div>
+                <div class="fact-text">Rolls-Royce kompaniyasi tomonidan ishlab chiqarilgan barcha mashinalarning 70% dan ortig'i hozirgi kunda ham harakatda va ishlatilmoqda.</div>
+            </div>
+        </div>
+
+        <!-- 4-Fakt: Aggressiv sport dizayn -->
+        <div class="unique-card card-4">
+            <div class="img-box">
+                <img src="https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcQOYor7-n-ilfh0GWPDRCBXCYQXIY9SElvOszPYLnB8rJXhyL_mYoeJA8dUgshan4zGWU4kLxpmcgNhKwg" alt="Ferrari">
+            </div>
+            <div class="content-box">
+                <div class="tag">🔥 Eksklyuziv Tezlik</div>
+                <div class="fact-text">Ferrari kompaniyasi har kuni o'rtacha 14-15 ta eksklyuziv avtomobil ishlab chiqaradi, xolos. Sababi ular sifatga o'ta qattiq e'tibor qaratishadi.</div>
+            </div>
+        </div>
+
+        <!-- 5-Fakt: Kosmik texnologiya dizayn -->
+        <div class="unique-card card-5">
+            <div class="img-box">
+                <img src="https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcTtkzS4KlrCVdMTg1ejSYq3NY615NOM4ML_fFAkgyfXDoYVBeui2fKKhQiyEbN43sexSDXE5K86GzzJGZk" alt="Koenigsegg">
+            </div>
+            <div class="content-box">
+                <div class="tag">🚀 Giperkar Olam</div>
+                <div class="fact-text">Dunyodagi eng tezkor seriyali giperkarlardan biri Koenigsegg Jesko bo'lib, u soatiga 500 km/soat tezlikdan oshishi mumkin.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Yuqoriga qaytish tugmasi -->
+    <button class="scroll-top" id="scrollTopBtn">↑</button>
+
+    <script>
+        // Scroll paytida har bir kartochkani alohida va chiroyli animatsiya bilan chiqarish
+        const cards = document.querySelectorAll('.unique-card');
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.15 });
+
+        cards.forEach(card => {
+            observer.observe(card);
+        });
+
+        // Yuqoriga qaytish tugmasi logikasi
+        const scrollTopBtn = document.getElementById('scrollTopBtn');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                scrollTopBtn.classList.add('show');
+            } else {
+                scrollTopBtn.classList.remove('show');
+            }
+        });
+
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+
+</body>
+</html>
